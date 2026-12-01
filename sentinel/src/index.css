@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* ScamShield Sentinel design tokens (shared with ScamShield Pay).
+   The client's own colours, Cream #F3EEE3 and Ink Black #111111, through tasteskill's brand command
+   (surface and muted derived from them); type "mona", radius "sharp". Risk colours tuned for cream. */
+@theme {
+  --font-sans: "Mona Sans Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-ground: #f3eee3;     /* Cream */
+  --color-paper: #faf7f0;      /* cards lifted off the cream */
+  --color-surface: #e6e1d7;    /* tiles and fields (brand surface) */
+  --color-surface-2: #ddd7cb;
+  --color-line: #dcd5c7;
+  --color-ink: #111111;        /* Ink Black */
+  --color-muted: #64625e;
+  --color-faint: #8a867e;
+  --color-accent: #111111;
+  --color-accent-hover: #000000;
+  --color-accent-soft: #e6e1d7;
+  --color-accent-deep: #111111;
+  --color-inv-muted: #94918b;
+
+  --color-risk-low: #1d7442;
+  --color-risk-low-bg: #e2ead9;
+  --color-risk-mid: #8f5600;
+  --color-risk-mid-bg: #f1e2c4;
+  --color-risk-high: #b2470f;
+  --color-risk-high-bg: #f1d9c8;
+  --color-risk-crit: #b02222;
+  --color-risk-crit-bg: #f0d6d0;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --ease-ui: cubic-bezier(.2, 0, 0, 1);
+}
+
+:root {
+  color: var(--color-ink);
+  background: var(--color-ground);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+body { margin: 0; min-width: 320px; min-height: 100dvh; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; }
+button { cursor: pointer; }
+::selection { background: var(--color-ink); color: var(--color-ground); }
+
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; border-radius: var(--radius-md); }
+
+@layer components {
+  /* Cards: one family. A plain card on white, or a tinted tile on the surface. */
+  .card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-xl); }
+  .tile { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
+  .card .tile, .card .field { background: var(--color-ground); }
+  .tile { border-color: transparent; }
+
+  /* The wallet: an ink-black card on the cream page. */
+  .vault {
+    position: relative; overflow: hidden; color: var(--color-ground);
+    background: linear-gradient(155deg, #1e1e1e 0%, #111111 60%, #0b0b0b 100%);
+  }
+  .vault .guilloche { position: absolute; right: -86px; top: -92px; width: 300px; height: 300px; color: var(--color-ground); opacity: .22; pointer-events: none; }
+
+  .eyebrow { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
+  .num { font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+
+  /* Buttons: one primary (solid ink) and one secondary (outline). */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 48px; padding: 0 18px; width: 100%;
+    font-weight: 500; font-size: 15px; border-radius: var(--radius-md);
+    transition: transform 120ms var(--ease-ui), background-color 120ms var(--ease-ui), border-color 120ms var(--ease-ui);
+  }
+  .btn-primary { background: var(--color-ink); color: var(--color-ground); }
+  .btn-secondary { background: transparent; color: var(--color-ink); border: 1px solid var(--color-line); }
+  .btn:disabled { cursor: not-allowed; }
+  .btn-primary:disabled { background: var(--color-surface-2); color: var(--color-faint); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:not(:disabled):hover { transform: translateY(-1px); transition-duration: 150ms; }
+    .btn-primary:not(:disabled):hover { background: var(--color-accent-hover); }
+    .btn-secondary:not(:disabled):hover { background: var(--color-surface); border-color: #c9c1b1; }
+    .lift { transition: transform 120ms var(--ease-ui), border-color 120ms var(--ease-ui), background-color 120ms var(--ease-ui); }
+    .lift:hover { transform: translateY(-2px); transition-duration: 180ms; }
+  }
+  .btn:not(:disabled):active, .lift:active { transform: translateY(1px) scale(.985); transition-duration: 90ms; }
+
+  /* Fields */
+  .field {
+    width: 100%; background: var(--color-surface); border: 1px solid transparent; border-radius: var(--radius-md);
+    padding: 13px 14px; font-size: 16px; /* 16px stops iOS from zooming into a focused field */ color: var(--color-ink); outline: none;
+    transition: border-color 120ms var(--ease-ui), background-color 120ms var(--ease-ui);
+  }
+  .field::placeholder { color: var(--color-faint); }
+  .field:focus { background: var(--color-paper); border-color: var(--color-ink); }
+  .field:disabled { opacity: .6; }
+  .label { display: block; font-size: 13px; font-weight: 500; color: var(--color-muted); margin-bottom: 8px; }
+
+  /* Pills and icon tiles */
+  .pill { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+  .dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+  .icon-tile { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-lg); flex: none; }
+
+  /* Risk tones: colour is never the only signal, every use also prints the band's name. */
+  .tone-low  { --tone: var(--color-risk-low);  --tone-bg: var(--color-risk-low-bg); }
+  .tone-mid  { --tone: var(--color-risk-mid);  --tone-bg: var(--color-risk-mid-bg); }
+  .tone-high { --tone: var(--color-risk-high); --tone-bg: var(--color-risk-high-bg); }
+  .tone-crit { --tone: var(--color-risk-crit); --tone-bg: var(--color-risk-crit-bg); }
+  .tone-text { color: var(--tone); }
+  .tone-pill { color: var(--tone); background: var(--tone-bg); }
+  .tone-panel { background: var(--color-paper); border: 1px solid var(--color-line); border-left: 3px solid var(--tone); border-radius: var(--radius-lg); }
+
+  .meter { display: grid; grid-template-columns: 30fr 30fr 20fr 20fr; gap: 3px; }
+  .meter > span { height: 6px; border-radius: 2px; background: var(--color-surface-2); }
+  .meter > span.on { background: var(--tone); transform-origin: left center; animation: meter-fill 420ms cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 120ms); }
+  @keyframes meter-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* A live dot: two soft rings on load, then still. */
+  .pulse-dot { position: relative; }
+  .pulse-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 1.5px solid currentColor; opacity: 0; animation: pulse-ring 2.6s cubic-bezier(.22, 1, .36, 1) 600ms 2; }
+  @keyframes pulse-ring { 0% { transform: scale(.6); opacity: .7; } 70%, 100% { transform: scale(2.2); opacity: 0; } }
+}
+
+@layer components {
+  /* Mobile shell: safe areas for notches and the home indicator. */
+  .safe-top { padding-top: max(16px, env(safe-area-inset-top)); }
+  .safe-bottom { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .tap { min-height: 44px; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--color-surface); border-radius: var(--radius-lg); }
+  .seg > button { height: 40px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; color: var(--color-muted); transition: background-color 150ms var(--ease-ui), color 150ms var(--ease-ui); }
+  .seg > button[aria-pressed="true"] { background: var(--color-paper); color: var(--color-ink); box-shadow: 0 1px 2px rgba(17,17,17,.08); }
+  .live-dot { position: relative; width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
+  .live-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 1.5px solid currentColor; opacity: 0; animation: pulse-ring 2.6s cubic-bezier(.22, 1, .36, 1) 400ms 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}

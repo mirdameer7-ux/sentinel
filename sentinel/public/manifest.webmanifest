@@ -1,0 +1,44 @@
+{
+  "id": "/",
+  "name": "ScamShield Sentinel",
+  "short_name": "Sentinel",
+  "description": "Check messages, links, UPI IDs and phone numbers for scams before you pay.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["finance", "security", "utilities"],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f3eee3",
+  "theme_color": "#f3eee3",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Check something suspicious",
+      "short_name": "Check",
+      "description": "Check a message, link, UPI ID or phone number",
+      "url": "/#/check",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Check before you pay",
+      "short_name": "Pay safe",
+      "description": "Check a payee before sending money",
+      "url": "/#/pay",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Lost money to a scam",
+      "short_name": "Get help",
+      "description": "Golden Hour steps, bank complaint and tracker",
+      "url": "/#/help",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
