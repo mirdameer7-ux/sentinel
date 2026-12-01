@@ -137,7 +137,7 @@ export default function App() {
                 aria-current={active ? "page" : undefined}
                 className={`relative flex flex-col items-center gap-1 pt-3 pb-2 tap ${active ? "text-ink" : "text-faint hover:text-ink transition-colors"}`}
               >
-                {active && <motion.span layoutId="tab-bar" className="absolute top-0 h-[2px] w-8 bg-ink rounded-full" transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} />}
+                {active && <motion.span layoutId="tab-bar" className="absolute top-0 h-[2px] w-8 bg-pop rounded-full" transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} />}
                 <Icon size={21} strokeWidth={active ? 2.2 : 1.8} />
                 <span className="text-[11px] font-medium">{label}</span>
               </button>

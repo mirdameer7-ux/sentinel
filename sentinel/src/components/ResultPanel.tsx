@@ -66,7 +66,7 @@ export default function ResultPanel({ label, score, verdict, threat, findings, r
 
       {recommendation && (
         <div className="bg-ink text-ground rounded-lg p-4 mt-5">
-          <p className="eyebrow !text-inv-muted">What to do</p>
+          <p className="eyebrow !text-pop">What to do</p>
           <p className="text-[15px] font-medium mt-2 leading-snug">{recommendation}</p>
         </div>
       )}

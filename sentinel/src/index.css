@@ -1,25 +1,27 @@
 @import "tailwindcss";
 
 /* ScamShield Sentinel design tokens (shared with ScamShield Pay).
-   The client's own colours, Cream #F3EEE3 and Ink Black #111111, through tasteskill's brand command
-   (surface and muted derived from them); type "mona", radius "sharp". Risk colours tuned for cream. */
+   The client's palette: Platinum #E5E5E5, Yankees Blue #14213D, Black #000000 and Dark Tangerine #FCA311
+   (surface and muted derived from them); type "mona", radius "sharp". Tangerine only on dark panels or as a fill. */
 @theme {
   --font-sans: "Mona Sans Variable", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --color-ground: #f3eee3;     /* Cream */
-  --color-paper: #faf7f0;      /* cards lifted off the cream */
-  --color-surface: #e6e1d7;    /* tiles and fields (brand surface) */
-  --color-surface-2: #ddd7cb;
-  --color-line: #dcd5c7;
-  --color-ink: #111111;        /* Ink Black */
-  --color-muted: #64625e;
-  --color-faint: #8a867e;
-  --color-accent: #111111;
-  --color-accent-hover: #000000;
-  --color-accent-soft: #e6e1d7;
-  --color-accent-deep: #111111;
-  --color-inv-muted: #94918b;
+  --color-ground: #e5e5e5;     /* Platinum */
+  --color-paper: #f3f3f3;      /* cards lifted off the platinum */
+  --color-surface: #d9dadc;    /* tiles and fields */
+  --color-surface-2: #cdced2;
+  --color-line: #d1d2d6;
+  --color-ink: #14213d;        /* Yankees Blue */
+  --color-muted: #575d6b;
+  --color-faint: #848893;
+  --color-accent: #14213d;
+  --color-accent-hover: #0b1427;
+  --color-accent-soft: #d9dadc;
+  --color-accent-deep: #14213d;
+  --color-black: #000000;      /* Black */
+  --color-pop: #fca311;        /* Dark Tangerine */
+  --color-inv-muted: #a8afc0;
 
   --color-risk-low: #1d7442;
   --color-risk-low-bg: #e2ead9;
@@ -63,12 +65,12 @@ button { cursor: pointer; }
   .card .tile, .card .field { background: var(--color-ground); }
   .tile { border-color: transparent; }
 
-  /* The wallet: an ink-black card on the cream page. */
+  /* The wallet: a Yankees Blue card fading to black on the platinum page, its rosette in tangerine. */
   .vault {
     position: relative; overflow: hidden; color: var(--color-ground);
-    background: linear-gradient(155deg, #1e1e1e 0%, #111111 60%, #0b0b0b 100%);
+    background: linear-gradient(155deg, #1f3159 0%, #14213d 45%, #000000 100%);
   }
-  .vault .guilloche { position: absolute; right: -86px; top: -92px; width: 300px; height: 300px; color: var(--color-ground); opacity: .22; pointer-events: none; }
+  .vault .guilloche { position: absolute; right: -86px; top: -92px; width: 300px; height: 300px; color: var(--color-pop); opacity: .3; pointer-events: none; }
 
   .eyebrow { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
   .num { font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
@@ -88,7 +90,7 @@ button { cursor: pointer; }
   @media (hover: hover) and (pointer: fine) {
     .btn:not(:disabled):hover { transform: translateY(-1px); transition-duration: 150ms; }
     .btn-primary:not(:disabled):hover { background: var(--color-accent-hover); }
-    .btn-secondary:not(:disabled):hover { background: var(--color-surface); border-color: #c9c1b1; }
+    .btn-secondary:not(:disabled):hover { background: var(--color-surface); border-color: #b9bbc1; }
     .lift { transition: transform 120ms var(--ease-ui), border-color 120ms var(--ease-ui), background-color 120ms var(--ease-ui); }
     .lift:hover { transform: translateY(-2px); transition-duration: 180ms; }
   }
@@ -137,7 +139,7 @@ button { cursor: pointer; }
   .tap { min-height: 44px; }
   .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--color-surface); border-radius: var(--radius-lg); }
   .seg > button { height: 40px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; color: var(--color-muted); transition: background-color 150ms var(--ease-ui), color 150ms var(--ease-ui); }
-  .seg > button[aria-pressed="true"] { background: var(--color-paper); color: var(--color-ink); box-shadow: 0 1px 2px rgba(17,17,17,.08); }
+  .seg > button[aria-pressed="true"] { background: var(--color-paper); color: var(--color-ink); box-shadow: 0 1px 2px rgba(20,33,61,.08); }
   .live-dot { position: relative; width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
   .live-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 1.5px solid currentColor; opacity: 0; animation: pulse-ring 2.6s cubic-bezier(.22, 1, .36, 1) 400ms 2; }
 }

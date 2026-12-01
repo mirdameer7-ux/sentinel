@@ -59,7 +59,7 @@ export default function HomeScreen({ health, recheck, activity, onCheck, onScan,
       >
         <Guilloche className="guilloche" />
         <div className="relative z-10 flex items-center justify-between">
-          <p className="eyebrow !text-inv-muted">Sentinel status</p>
+          <p className="eyebrow !text-pop">Sentinel status</p>
           <span className={`flex items-center gap-2 text-[12px] font-medium ${online ? "text-[#8fdcae]" : health.kind === "checking" ? "text-inv-muted" : "text-[#f39a95]"}`}>
             <span className="live-dot" /> {online ? "Live" : health.kind === "checking" ? "…" : "Offline"}
           </span>

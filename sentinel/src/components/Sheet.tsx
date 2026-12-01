@@ -64,7 +64,7 @@ export default function Sheet({ title, icon, onClose, children, footer }: Props)
         initial={{ y: 24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-md bg-ground border border-line rounded-t-2xl sm:rounded-xl p-6 pb-[max(24px,env(safe-area-inset-bottom))] max-h-[92dvh] overflow-y-auto overscroll-contain shadow-[0_-12px_48px_rgba(17,17,17,.18)]"
+        className="w-full max-w-md bg-ground border border-line rounded-t-2xl sm:rounded-xl p-6 pb-[max(24px,env(safe-area-inset-bottom))] max-h-[92dvh] overflow-y-auto overscroll-contain shadow-[0_-12px_48px_rgba(20,33,61,.18)]"
       >
         <div className="mx-auto mb-5 h-1 w-10 rounded-full bg-surface-2 sm:hidden" />
         <div className="flex justify-between items-center mb-6">

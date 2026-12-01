@@ -43,10 +43,10 @@ function GoldenHour({ onSettings }: { onSettings: () => void }) {
   return (
     <>
       <div className="rounded-xl bg-ink text-ground p-5">
-        <p className="eyebrow !text-inv-muted">The first hour matters</p>
+        <p className="eyebrow !text-pop">The first hour matters</p>
         <p className="text-[18px] font-semibold leading-snug mt-2">The sooner your bank and 1930 know, the better the chance to stop the money.</p>
         <div className="grid grid-cols-2 gap-2.5 mt-4">
-          <a href="tel:1930" className="btn bg-ground text-ink"><Phone size={17} /> Call 1930</a>
+          <a href="tel:1930" className="btn bg-pop text-ink"><Phone size={17} /> Call 1930</a>
           <a href="https://cybercrime.gov.in" target="_blank" rel="noreferrer" className="btn border border-ground/25 text-ground"><ExternalLink size={16} /> Report online</a>
         </div>
       </div>
