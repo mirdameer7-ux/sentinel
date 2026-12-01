@@ -5,7 +5,7 @@
   "description": "Deployment wrapper: builds Sentinel and bundles the ScamShield tools into one serverless function.",
   "type": "module",
   "scripts": {
-    "vercel-build": "npm --prefix mcp-server install --no-audit --no-fund && npm --prefix sentinel install --no-audit --no-fund && npm --prefix sentinel run build && node vercel-api/build.mjs"
+    "vercel-build": "npm --prefix mcp-server ci --no-audit --no-fund && npm --prefix sentinel ci --no-audit --no-fund && npm --prefix sentinel run build && node vercel-api/build.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"

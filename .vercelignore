@@ -1,6 +1,6 @@
 node_modules
 .git
 sentinel/dist
-api/index.js
+.vercel
 frontend
 brownie-readme-agent
