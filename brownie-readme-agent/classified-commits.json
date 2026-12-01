@@ -1,0 +1,313 @@
+[
+  {
+    "hash": "f58603d",
+    "author": "Claude",
+    "date": "2026-12-01",
+    "message": "feat: add UPI payment demo as MCP App",
+    "files": [
+      ".gitignore",
+      "README.md",
+      "mcp-server/app/src/adapter.ts",
+      "mcp-server/app/src/check-upi.ts",
+      "mcp-server/app/src/main.ts",
+      "mcp-server/app/src/styles.css",
+      "mcp-server/app/test/upi-payment-demo.test.ts",
+      "mcp-server/app/tsconfig.json",
+      "mcp-server/app/upi-payment-demo.html",
+      "mcp-server/app/vite.config.ts",
+      "mcp-server/package-lock.json",
+      "mcp-server/package.json",
+      "mcp-server/src/apps/upi-payment-demo.ts",
+      "mcp-server/src/index.ts"
+    ],
+    "modules": [
+      "repo-root",
+      "mcp-server"
+    ],
+    "category": "AI & MCP",
+    "impact": "Medium",
+    "summary": "Add UPI payment demo as an MCP application with associated source files and tests."
+  },
+  {
+    "hash": "b55655c",
+    "author": "Saksham Ranjan",
+    "date": "2026-12-01",
+    "message": "feat: add ScamShield Pay frontend with payment protection and QR scanning",
+    "files": [
+      "frontend/.gitignore",
+      "frontend/.oxlintrc.json",
+      "frontend/README.md",
+      "frontend/index.html",
+      "frontend/package-lock.json",
+      "frontend/package.json",
+      "frontend/public/favicon.svg",
+      "frontend/public/icons.svg",
+      "frontend/src/App.css",
+      "frontend/src/App.tsx",
+      "frontend/src/assets/hero.png",
+      "frontend/src/assets/react.svg",
+      "frontend/src/assets/vite.svg",
+      "frontend/src/components/PaymentModal.tsx",
+      "frontend/src/components/QRScanner.tsx",
+      "frontend/src/index.css",
+      "frontend/src/main.tsx",
+      "frontend/src/services/api.ts",
+      "frontend/tsconfig.app.json",
+      "frontend/tsconfig.json",
+      "frontend/tsconfig.node.json",
+      "frontend/vite.config.ts",
+      "mcp-server/src/engines/ai/gemini-engine.ts"
+    ],
+    "modules": [
+      "frontend",
+      "mcp-server"
+    ],
+    "category": "Feature",
+    "impact": "High",
+    "summary": "Add ScamShield Pay frontend with payment protection, QR scanning, and Gemini engine updates."
+  },
+  {
+    "hash": "5274909",
+    "author": "ashaz732",
+    "date": "2026-12-01",
+    "message": "Add README generation and commit classification script",
+    "files": [
+      "brownie-readme-agent/generate-readme.js"
+    ],
+    "modules": [
+      "brownie-readme-agent"
+    ],
+    "category": "Feature",
+    "impact": "Low",
+    "summary": "Add README generation and commit classification script for brownie-readme-agent."
+  },
+  {
+    "hash": "f8868c3",
+    "author": "ashaz732",
+    "date": "2026-12-01",
+    "message": "Initialize package.json for brownie-readme-agent",
+    "files": [
+      "brownie-readme-agent/package.json"
+    ],
+    "modules": [
+      "brownie-readme-agent"
+    ],
+    "category": "Configuration",
+    "impact": "Low",
+    "summary": "Initialize package.json for brownie-readme-agent."
+  },
+  {
+    "hash": "3619f66",
+    "author": "ashaz732",
+    "date": "2026-12-01",
+    "message": "Delete brownie-readme-agent",
+    "files": [
+      "brownie-readme-agent"
+    ],
+    "modules": [
+      "brownie-readme-agent"
+    ],
+    "category": "Maintenance",
+    "impact": "Low",
+    "summary": "Delete brownie-readme-agent module."
+  },
+  {
+    "hash": "d9d3d01",
+    "author": "ashaz732",
+    "date": "2026-12-01",
+    "message": "Create brownie-readme-agent",
+    "files": [
+      "brownie-readme-agent"
+    ],
+    "modules": [
+      "brownie-readme-agent"
+    ],
+    "category": "Maintenance",
+    "impact": "Low",
+    "summary": "Create brownie-readme-agent module."
+  },
+  {
+    "hash": "7d95407",
+    "author": "Saksham Ranjan",
+    "date": "2026-12-01",
+    "message": "feat: enable Gemini AI and adaptive hybrid fraud detection",
+    "files": [
+      "mcp-server/gemini-test.ts",
+      "mcp-server/src/engines/ai/gemini-engine.ts",
+      "mcp-server/src/engines/ai/hybrid-engine.ts",
+      "mcp-server/src/index.ts"
+    ],
+    "modules": [
+      "mcp-server"
+    ],
+    "category": "AI & MCP",
+    "impact": "Medium",
+    "summary": "Enable Gemini AI and adaptive hybrid fraud detection."
+  },
+  {
+    "hash": "7ef45c7",
+    "author": "Saksham Ranjan",
+    "date": "2026-12-01",
+    "message": "feat: add Express REST API endpoints",
+    "files": [
+      "api-server/package.json",
+      "api-server/src/index.ts"
+    ],
+    "modules": [
+      "api-server"
+    ],
+    "category": "Feature",
+    "impact": "Medium",
+    "summary": "Add Express REST API endpoints in a new api-server module."
+  },
+  {
+    "hash": "ede97c2",
+    "author": "Saksham Ranjan",
+    "date": "2026-12-01",
+    "message": "feat: integrate hybrid AI security and MCP API bridge",
+    "files": [
+      ".gitignore",
+      "api-server/package-lock.json",
+      "api-server/package.json",
+      "api-server/src/mcp-client.ts",
+      "api-server/src/test-client.ts",
+      "mcp-server/.env.example",
+      "mcp-server/gemini-test.ts",
+      "mcp-server/list-models.ts",
+      "mcp-server/package-lock.json",
+      "mcp-server/package.json",
+      "mcp-server/src/engines/ai/gemini-engine.test.ts",
+      "mcp-server/src/engines/ai/gemini-engine.ts",
+      "mcp-server/src/engines/ai/hybrid-engine.ts",
+      "mcp-server/src/engines/security/prompt-guard.test.ts",
+      "mcp-server/src/engines/security/prompt-guard.ts",
+      "mcp-server/src/engines/security/redaction.test.ts",
+      "mcp-server/src/engines/security/redaction.ts",
+      "mcp-server/src/engines/security/security-engine.test.ts",
+      "mcp-server/src/engines/security/security-engine.ts",
+      "mcp-server/src/index.ts"
+    ],
+    "modules": [
+      "repo-root",
+      "api-server",
+      "mcp-server"
+    ],
+    "category": "Security",
+    "impact": "High",
+    "summary": "Integrate hybrid AI security, prompt guards, redaction, and MCP API bridge."
+  },
+  {
+    "hash": "2e0574f",
+    "author": "Saksham Ranjan",
+    "date": "2026-11-26",
+    "message": "Enhance scam detection and cross-category risk correlation",
+    "files": [
+      "mcp-server/src/index.ts"
+    ],
+    "modules": [
+      "mcp-server"
+    ],
+    "category": "Feature",
+    "impact": "Medium",
+    "summary": "Enhance scam detection and cross-category risk correlation in the MCP server."
+  },
+  {
+    "hash": "f749384",
+    "author": "Saksham Ranjan",
+    "date": "2026-11-24",
+    "message": "Add MVP section and source code link",
+    "files": [
+      "README.md"
+    ],
+    "modules": [
+      "repo-root"
+    ],
+    "category": "Documentation",
+    "impact": "Low",
+    "summary": "Add MVP section and source code link to README."
+  },
+  {
+    "hash": "d5bc7f1",
+    "author": "ashaz732",
+    "date": "2026-11-24",
+    "message": "Fix heading formatting in README.md",
+    "files": [
+      "README.md"
+    ],
+    "modules": [
+      "repo-root"
+    ],
+    "category": "Documentation",
+    "impact": "Low",
+    "summary": "Fix heading formatting in README.md."
+  },
+  {
+    "hash": "12596cd",
+    "author": "Saksham Ranjan",
+    "date": "2026-11-24",
+    "message": "Add YouTube project demo",
+    "files": [
+      "README.md"
+    ],
+    "modules": [
+      "repo-root"
+    ],
+    "category": "Documentation",
+    "impact": "Low",
+    "summary": "Add YouTube project demo link to README."
+  },
+  {
+    "hash": "ae6319a",
+    "author": "Saksham Ranjan",
+    "date": "2026-11-24",
+    "message": "Improve README design and documentation",
+    "files": [
+      "README.md"
+    ],
+    "modules": [
+      "repo-root"
+    ],
+    "category": "Documentation",
+    "impact": "Low",
+    "summary": "Improve README design and documentation."
+  },
+  {
+    "hash": "5d71456",
+    "author": "Saksham Ranjan",
+    "date": "2026-11-24",
+    "message": "Add project documentation and setup instructions",
+    "files": [
+      "README.md"
+    ],
+    "modules": [
+      "repo-root"
+    ],
+    "category": "Documentation",
+    "impact": "Low",
+    "summary": "Add project documentation and setup instructions to README."
+  },
+  {
+    "hash": "48035a3",
+    "author": "Saksham Ranjan",
+    "date": "2026-11-24",
+    "message": "Initial ScamShield MVP with 10 MCP tools and fraud detection engine",
+    "files": [
+      ".gitignore",
+      "mcp-server/package-lock.json",
+      "mcp-server/package.json",
+      "mcp-server/src/engines/fraud/fraud-detector.test.ts",
+      "mcp-server/src/engines/fraud/fraud-detector.ts",
+      "mcp-server/src/engines/fraud/risk-engine.ts",
+      "mcp-server/src/engines/intelligence/signal-registry.ts",
+      "mcp-server/src/index.ts",
+      "mcp-server/tsconfig.json"
+    ],
+    "modules": [
+      "repo-root",
+      "mcp-server"
+    ],
+    "category": "Feature",
+    "impact": "High",
+    "summary": "Initial ScamShield MVP implementation with MCP tools and fraud detection engine."
+  }
+]

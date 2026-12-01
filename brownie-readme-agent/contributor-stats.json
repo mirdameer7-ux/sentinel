@@ -1,0 +1,31 @@
+[
+  {
+    "author": "Saksham Ranjan",
+    "commits": 10,
+    "highImpact": 3,
+    "modules": [
+      "frontend",
+      "mcp-server",
+      "api-server",
+      "repo-root"
+    ]
+  },
+  {
+    "author": "ashaz732",
+    "commits": 5,
+    "highImpact": 0,
+    "modules": [
+      "brownie-readme-agent",
+      "repo-root"
+    ]
+  },
+  {
+    "author": "Claude",
+    "commits": 1,
+    "highImpact": 0,
+    "modules": [
+      "repo-root",
+      "mcp-server"
+    ]
+  }
+]
