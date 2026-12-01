@@ -1,8 +1,36 @@
-backup/
-node_modules/
-dist/
+# Security and environment variables
 .env
 .env.*
 !.env.example
+
+# Dependencies
+node_modules/
+
+# Sensitive local data
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
 *.log
-.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+backup/
+*.backup
+*.backup.*
+*.log
+something.docx
+
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+backup/
+*.backup
+*.backup.*
+*.log
+something.docx

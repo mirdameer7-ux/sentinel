@@ -1,4 +1,5 @@
-﻿
+﻿import { hybridAssessment } from "./engines/ai/hybrid-engine.js";
+import { secureInput } from "./engines/security/security-engine.js";
 import { McpServer } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import process from "node:process";
@@ -88,15 +89,38 @@ server.registerTool(
       message: z.string().min(1),
     },
   },
-  async ({ message }) => {
-    const detected = detectMessageSignals(message);
+ async ({ message }) => {
+    const secured = secureInput(message);
+
+    if (!secured.success) {
+      return result({
+        tool: "analyze_message",
+        error: secured.error,
+        allowedForLLM: false,
+      });
+    }
+
+    const detected = detectMessageSignals(
+      secured.sanitizedText
+    );
+
     const assessment = assessRisk(detected, 15);
 
+    const hybrid = await hybridAssessment(
+      message,
+      assessment.riskScore
+    );
+
     return result({
-      tool: "analyze_message",
-      ...assessment,
+     tool: "analyze_message",
+...assessment,
+riskScore: hybrid.finalRiskScore,
+      verdict: hybrid.verdict,
+      hybridAssessment: hybrid,
+security: secured.security,
+allowedForLLM: secured.allowedForLLM,
       recommendation:
-        assessment.riskScore >= 60
+        hybrid.finalRiskScore >= 60
           ? "Do not click links or transfer money. Verify independently."
           : "Be cautious and verify the sender.",
       disclaimer:
@@ -298,12 +322,40 @@ server.registerTool(
     const verdicts: string[] = [];
 
     if (message) {
-      const detected = detectMessageSignals(message);
+      const secured = secureInput(message);
 
+      if (!secured.success) {
+        return result({
+          tool: "before_you_pay",
+          error: secured.error,
+          allowedForLLM: false,
+        });
+      }
+
+      const detected = detectMessageSignals(secured.sanitizedText);
       const assessment = assessRisk(detected, 15);
-      checks.message = assessment;
-      scores.push(assessment.riskScore);
-      verdicts.push(assessment.verdict);
+
+      checks.message = {
+        ...assessment,
+        security: secured.security,
+        allowedForLLM: secured.allowedForLLM,
+      };
+      const paymentHybrid = await hybridAssessment(
+        message,
+        assessment.riskScore
+      );
+
+      checks.message = {
+        ...assessment,
+        riskScore: paymentHybrid.finalRiskScore,
+        verdict: paymentHybrid.verdict,
+        security: secured.security,
+        allowedForLLM: secured.allowedForLLM,
+        hybridAssessment: paymentHybrid,
+      };
+
+      scores.push(paymentHybrid.finalRiskScore);
+      verdicts.push(paymentHybrid.verdict);
     }
 
     if (url) {
@@ -595,9 +647,30 @@ server.registerTool(
     senderLabel,
     trustedContactName,
   }) => {
-    const detected = detectMessageSignals(forwardedMessage);
+    const secured = secureInput(forwardedMessage);
 
-    const assessment = assessRisk(detected, 15);
+    if (!secured.success) {
+      return result({
+        tool: "family_guard_review",
+        error: secured.error,
+        allowedForLLM: false,
+      });
+    }
+
+    const detected = detectMessageSignals(secured.sanitizedText);
+
+    const ruleAssessment = assessRisk(detected, 15);
+
+    const familyHybrid = await hybridAssessment(
+      forwardedMessage,
+      ruleAssessment.riskScore
+    );
+
+    const assessment = {
+      ...ruleAssessment,
+      riskScore: familyHybrid.finalRiskScore,
+      verdict: familyHybrid.verdict,
+    };
 
     const notificationDraft = `
 ScamShield Family Guard Alert
@@ -616,6 +689,9 @@ Please independently verify this message before clicking links, sharing informat
       tool: "family_guard_review",
       trustedContact: trustedContactName ?? "Not specified",
       ...assessment,
+      security: secured.security,
+      allowedForLLM: secured.allowedForLLM,
+      hybridAssessment: familyHybrid,
       notificationDraft: notificationDraft.trim(),
       notificationStatus: "Draft generated - not sent",
       disclaimer:
@@ -662,6 +738,11 @@ server.registerTool(
 
     const safetyChecks = [
       "No OTP, UPI PIN, CVV or password requested",
+      "Zod-based message input validation",
+      "Sensitive data redaction for protected message inputs",
+      "Heuristic prompt injection detection",
+      "Security metadata included in protected message assessments",
+      "LLM eligibility flag for future integration",
       "Complaint generation produces drafts only",
       "Family Guard notifications are drafts only",
       "No automatic payments or money transfers",
@@ -710,4 +791,12 @@ main().catch((error: unknown) => {
 
 
 //npm.cmd exec tsc -- --noEmit
+
+
+
+
+
+
+
+
 
