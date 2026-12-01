@@ -31,10 +31,17 @@ export async function analyzeWithGemini(message: string) {
   }
 
   try {
-    const ai = new GoogleGenAI({ apiKey });
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        timeout: 10000,
+      },
+    });
+
+    console.error("Requesting Gemini analysis...");
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: "gemini-3.5-flash-lite",
 
       config: {
         systemInstruction: `
@@ -66,6 +73,8 @@ A low risk score does not guarantee safety.
       }),
     });
 
+    console.error("Gemini response received");
+
     const parsed = responseSchema.parse(
       JSON.parse(response.text ?? "")
     );
@@ -77,7 +86,13 @@ A low risk score does not guarantee safety.
     };
 
   } catch (error) {
-    console.error("GEMINI ERROR:", error instanceof Error ? error.message : "Unknown error");
+    console.error(
+      "Gemini error:",
+      error instanceof Error
+        ? error.message
+        : "Unknown error"
+    );
+
     return {
       success: false as const,
       reason: "AI analysis unavailable",

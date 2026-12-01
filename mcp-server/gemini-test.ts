@@ -8,7 +8,12 @@ async function main() {
     throw new Error("Gemini API key missing");
   }
 
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({
+  apiKey,
+  httpOptions: {
+    timeout: 10000,
+  },
+});
 
   const response = await ai.models.generateContent({
     model: "gemini-3.8-flash",

@@ -124,7 +124,7 @@ allowedForLLM: secured.allowedForLLM,
           ? "Do not click links or transfer money. Verify independently."
           : "Be cautious and verify the sender.",
       disclaimer:
-        "Preliminary keyword-based analysis. This is not proof of fraud.",
+        "Preliminary hybrid risk assessment with rule-based fallback. This is not proof of fraud.",
     });
   }
 );
@@ -298,7 +298,7 @@ server.registerTool(
       formatValid: valid,
       ...assessment,
       disclaimer:
-        "Number-pattern analysis only. It does not identify the caller or verify reputation.",
+        "Number-pattern analysichecks.message = {s only. It does not identify the caller or verify reputation.",
     });
   }
 );
@@ -317,6 +317,14 @@ server.registerTool(
     },
   },
   async ({ message, url, upiId, phone }) => {
+    if (![message, url, upiId, phone].some(value => value?.trim())) {
+  return result({
+    tool: "before_you_pay",
+    error: "Provide at least one input for risk assessment.",
+    overallRiskScore: null,
+    overallVerdict: "Insufficient Data",
+  });
+}
     const checks: Record<string, unknown> = {};
     const scores: number[] = [];
     const verdicts: string[] = [];
@@ -335,11 +343,7 @@ server.registerTool(
       const detected = detectMessageSignals(secured.sanitizedText);
       const assessment = assessRisk(detected, 15);
 
-      checks.message = {
-        ...assessment,
-        security: secured.security,
-        allowedForLLM: secured.allowedForLLM,
-      };
+      
       const paymentHybrid = await hybridAssessment(
         message,
         assessment.riskScore
@@ -472,7 +476,7 @@ const overallVerdict =
           ? "Pause the transaction. Do not transfer money until independently verified."
           : "Verify the recipient and payment details before proceeding.",
       disclaimer:
-        "Preliminary rule-based assessment. A low score does not guarantee safety.",
+        "Preliminary multi-signal risk assessment with optional AI analysis. A low score does not guarantee safety.",
     });
   }
 );
@@ -695,7 +699,7 @@ Please independently verify this message before clicking links, sharing informat
       notificationDraft: notificationDraft.trim(),
       notificationStatus: "Draft generated - not sent",
       disclaimer:
-        "Keyword-based preliminary analysis. It does not verify whether a message is fraudulent.",
+        "Hybrid risk assessment with rule-based fallback. It does not independently verify fraud.",
     });
   }
 );
@@ -724,7 +728,7 @@ server.registerTool(
     ];
 
     const capabilities = [
-      "Suspicious message analysis",
+      "Hybrid AI and rule-based suspicious message analysis",
       "URL structural risk checking",
       "UPI ID pattern checking",
       "Indian phone number pattern checking",
@@ -741,8 +745,10 @@ server.registerTool(
       "Zod-based message input validation",
       "Sensitive data redaction for protected message inputs",
       "Heuristic prompt injection detection",
+      "Automatic rule-based fallback when AI is unavailable",
+      "AI-generated risk assessment cannot reduce the rule-based risk score",
       "Security metadata included in protected message assessments",
-      "LLM eligibility flag for future integration",
+      "Security-based LLM eligibility and restricted-input fallback",
       "Complaint generation produces drafts only",
       "Family Guard notifications are drafts only",
       "No automatic payments or money transfers",
@@ -751,7 +757,7 @@ server.registerTool(
     ];
 
     const limitations = [
-      "Risk analysis currently uses rule-based checks",
+      "Hybrid AI analysis depends on Gemini API availability; rule-based fallback remains operational",
       "No live bank account verification",
       "No live UPI account-holder verification",
       "No live phone number reputation database",

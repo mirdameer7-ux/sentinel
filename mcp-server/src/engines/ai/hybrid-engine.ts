@@ -39,10 +39,13 @@ export async function hybridAssessment(
     };
   }
 
-  const weightedScore = Math.round(
-    ruleScore * 0.6 + aiResult.riskScore * 0.4
-  );
+ const aiWeight = aiResult.riskScore >= 80 ? 0.7 : 0.4;
+const ruleWeight = 1 - aiWeight;
 
+const weightedScore = Math.round(
+  ruleScore * ruleWeight +
+  aiResult.riskScore * aiWeight
+);
   const finalRiskScore = Math.min(
     100,
     Math.max(ruleScore, weightedScore)
