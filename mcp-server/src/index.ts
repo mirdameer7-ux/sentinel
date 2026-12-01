@@ -299,7 +299,7 @@ server.registerTool(
       formatValid: valid,
       ...assessment,
       disclaimer:
-        "Number-pattern analysichecks.message = {s only. It does not identify the caller or verify reputation.",
+        "Number-pattern analysis only. It does not identify the caller or verify reputation.",
     });
   }
 );

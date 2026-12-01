@@ -11,8 +11,16 @@ const PORT = 3001;
 
 app.use(cors({
   origin: [
+    // ScamShield Pay (frontend/)
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    // Sentinel (sentinel/): dev server, then preview of the production build.
+    // Both proxy /api themselves, so these only matter when a device is pointed
+    // straight at this bridge through Sentinel's Settings screen.
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+    "http://localhost:4174",
+    "http://127.0.0.1:4174",
   ],
 }));
 
