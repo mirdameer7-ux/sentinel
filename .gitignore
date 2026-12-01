@@ -38,3 +38,7 @@ something.docx
 # UPI payment demo view
 mcp-server/app/dist/
 mcp-server/app/.taste-skill/
+
+# Vercel deployment artefacts
+api/index.js
+.vercel

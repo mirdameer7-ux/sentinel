@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run vercel-build",
+  "outputDirectory": "sentinel/dist",
+  "framework": null,
+  "rewrites": [
+    { "source": "/api/tools/:name", "destination": "/api/index?route=tools&name=:name" },
+    { "source": "/api/tools", "destination": "/api/index?route=tools" },
+    { "source": "/api/health", "destination": "/api/index?route=health" }
+  ]
+}
