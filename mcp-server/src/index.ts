@@ -8,6 +8,7 @@ import { calculateRisk } from "./engines/fraud/risk-engine.js";
 import {
   detectRegisteredSignals,
 } from "./engines/intelligence/signal-registry.js";
+import { registerUpiPaymentDemo } from "./apps/upi-payment-demo.js";
 
 const server = new McpServer({
   name: "scamshield",
@@ -783,6 +784,9 @@ server.registerTool(
     });
   }
 );
+
+// MCP Apps: simulated UPI payment screen that calls check_upi via the host
+registerUpiPaymentDemo(server);
 
 // Start MCP server
 async function main() {

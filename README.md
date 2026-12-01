@@ -166,6 +166,19 @@ Risk scores may change as the detection engine is improved.
 | `family_guard_review` | Generates warning drafts for family members |
 | `scamshield_security_audit` | Reports prototype capabilities and limitations |
 
+### 💳 UPI payment demo (MCP App)
+
+| MCP Tool | Function |
+|---|---|
+| `open_upi_payment_demo` | Opens a simulated UPI payment screen inside the MCP host, where the recipient is checked with `check_upi` before a simulated review |
+
+The screen is an [MCP App](https://github.com/modelcontextprotocol/ext-apps): the server serves it as the `ui://scamshield/upi-payment-demo.html` resource, the host renders it in a sandboxed iframe, and its "Check with ScamShield" button calls the existing `check_upi` tool back through the host. No tool, schema or score was changed for it.
+
+- It is a simulation. No money moves, no bank or payment gateway is contacted, and it never asks for a PIN, OTP or password.
+- The score, band, evidence and disclaimer shown are the live `check_upi` response. `check_upi` returns no recommended actions, so the screen shows none.
+- A valid UPI ID format is never shown as proof of who owns the ID.
+- Outside a host, or in a host that cannot call server tools, the screen says that no check ran. A captured sample response can be shown, labelled as a sample about a different fictional ID.
+
 ---
 
 ## 🛡️ Safety by Design
@@ -256,8 +269,18 @@ ScamShield/
     ├── package.json
     ├── package-lock.json
     ├── tsconfig.json
+    ├── app/                          # UPI payment demo view (MCP App)
+    │   ├── upi-payment-demo.html
+    │   ├── src/
+    │   │   ├── main.ts               # screens and host connection
+    │   │   ├── adapter.ts            # the one boundary to check_upi
+    │   │   ├── check-upi.ts          # reads the check_upi response
+    │   │   └── styles.css
+    │   └── test/upi-payment-demo.test.ts
     └── src/
         ├── index.ts
+        ├── apps/
+        │   └── upi-payment-demo.ts   # launcher tool + ui:// resource
         └── engines/
             ├── fraud/
             │   ├── fraud-detector.ts
@@ -312,7 +335,24 @@ npx -y @modelcontextprotocol/inspector node_modules/.bin/tsx src/index.ts
 
 Open the local URL displayed in the terminal, connect to the server and explore the available tools.
 
-### 5. Run standalone detector tests
+### 5. Try the UPI payment demo
+
+Build the screen once (and again after changing anything in `mcp-server/app/`):
+
+```bash
+npm run build:app
+```
+
+Then launch MCP Inspector as in step 4, connect, open the **Apps** tab, choose **Open UPI Payment Demo** and press **Open App**. Try the fictional IDs under the form.
+
+Check the integration end to end (starts the server over stdio and calls the real tools):
+
+```bash
+npm run check:app
+npm run test:app
+```
+
+### 6. Run standalone detector tests
 
 ```bash
 npx tsx src/engines/fraud/fraud-detector.test.ts
